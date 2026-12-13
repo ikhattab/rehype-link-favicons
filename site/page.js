@@ -1,7 +1,35 @@
 const setup = document.querySelector('select')
 const snippet = document.querySelector('pre code')
 const install = document.querySelector('.editor code')
+const manualCopy = document.querySelector('.editor textarea')
+const instructions = {
+  Astro:
+    'Check the Astro version and Markdown processor. For Astro 7 with Sätteri, use @astrojs/markdown-satteri and register linkFavicons() from rehype-link-favicons/satteri in hastPlugins. For the unified processor or earlier Astro versions, add the default export from rehype-link-favicons to markdown.rehypePlugins.',
+  'Next.js':
+    'Find the existing Markdown or MDX pipeline. With @next/mdx, add the plugin to options.rehypePlugins. With Turbopack, use the package name as a string and JSON-serializable options. Otherwise use the default export.',
+  Docusaurus:
+    'Add the default export to the rehypePlugins arrays for the enabled docs and blog sections in the existing preset or plugin configuration. Leave disabled sections off.',
+  unified:
+    'Register the default export with .use() after remark-rehype and before rehype-stringify. Use async .process() or .run() and await the result.'
+}
+
+function setupPrompt(framework) {
+  return `Add favicons to external Markdown links in this ${framework} project using rehype-link-favicons.
+
+Inspect the existing configuration, package manager and lockfile. Check for Node.js 20 or later and install the required packages with the project's package manager. Preserve existing plugins and content.
+
+${instructions[framework]}
+
+Keep build-time inlining enabled. If the site has a known hostname, exclude it with ignoreHosts. Style img.link-favicon in the content stylesheet so icons stay inline at 1em square, with margin 0 0.3em 0 0 and vertical-align -0.125em.
+
+Run the project build and relevant tests. Check that an external text link gets an embedded favicon when available, and relative links and image links stay unchanged. Summarize the changes and any checks you couldn't complete.
+
+Reference: https://github.com/ikhattab/rehype-link-favicons#quick-start`
+}
+
 function showSetup() {
+  manualCopy.hidden = true
+  manualCopy.value = setupPrompt(setup.value)
   snippet.textContent = setup.querySelectorAll('template')[setup.selectedIndex].content.textContent
   install.textContent =
     'npm i rehype-link-favicons' + (setup.value === 'Astro' ? ' @astrojs/markdown-satteri' : '')
@@ -13,13 +41,23 @@ const status = document.querySelector('[role=status]')
 let timeout
 for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', async () => {
+    const isPrompt = button.dataset.copy === 'prompt'
     const source = button.querySelector('code') || snippet
+    const text = isPrompt ? manualCopy.value : source.textContent
+    const message = isPrompt ? `${setup.value} prompt copied!` : 'Copied!'
     try {
-      await navigator.clipboard.writeText(source.textContent)
-      status.textContent = 'Copied!'
+      await navigator.clipboard.writeText(text)
+      manualCopy.hidden = true
+      status.textContent = message
     } catch {
-      window.getSelection().selectAllChildren(source)
-      status.textContent = 'Text selected. Copy it with ⌘C or Ctrl+C.'
+      if (isPrompt) {
+        manualCopy.hidden = false
+        manualCopy.focus()
+        manualCopy.select()
+      } else {
+        window.getSelection().selectAllChildren(source)
+      }
+      status.textContent = 'Text selected. Use your device’s Copy command.'
     }
     clearTimeout(timeout)
     timeout = setTimeout(() => (status.textContent = ''), 2200)

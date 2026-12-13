@@ -100,7 +100,7 @@
 
       <section id="setup">
         <h2>Get <em>started.</em></h2>
-        <p>Choose your setup, install the plugin and add it to your config.</p>
+        <p>Choose your setup, then copy the code or a prompt for your coding assistant.</p>
         <div class="editor">
           <div class="toolbar">
             <label
@@ -109,10 +109,19 @@
                 <!-- examples -->
               </select></label
             >
-            <button data-copy aria-label="Copy code">
-              Copy <svg><use href="#copy" /></svg>
-            </button>
+            <div class="copy-actions">
+              <button data-copy>
+                Copy code <svg><use href="#copy" /></svg>
+              </button>
+              <button data-copy="prompt">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2V8M16 5H22" />
+                </svg>
+                Copy AI prompt
+              </button>
+            </div>
           </div>
+          <textarea aria-label="AI prompt for manual copying" readonly hidden rows="8"></textarea>
           <button class="command" data-copy aria-label="Copy install command">
             <span aria-hidden="true">$</span><code>npm i rehype-link-favicons</code
             ><svg><use href="#copy" /></svg>
