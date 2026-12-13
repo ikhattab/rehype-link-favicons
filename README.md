@@ -4,10 +4,15 @@
 [![CI](https://github.com/ikhattab/rehype-link-favicons/actions/workflows/ci.yml/badge.svg)](https://github.com/ikhattab/rehype-link-favicons/actions/workflows/ci.yml)
 [![license](https://img.shields.io/npm/l/rehype-link-favicons)](LICENSE)
 
+**[Live demo](https://ikhattab.github.io/rehype-link-favicons/)** ·
+[Installation](https://ikhattab.github.io/rehype-link-favicons/#setup) ·
+[Why I built this](https://ihabkhattab.com/blog/favicons-next-to-external-links/) ·
+[npm](https://www.npmjs.com/package/rehype-link-favicons)
+
 Show the favicon of the linked site next to every external link in your Markdown. One line of
 config, no changes to your content.
 
-![External links in a paragraph and a list, each with the linked site's favicon in front of the link text, in a light and a dark theme](https://raw.githubusercontent.com/ikhattab/rehype-link-favicons/main/.github/assets/hero.png)
+[![Open the live demo. External links with favicons in light and dark themes.](https://raw.githubusercontent.com/ikhattab/rehype-link-favicons/main/.github/assets/hero.png)](https://ikhattab.github.io/rehype-link-favicons/)
 
 - **Automatic.** Every `[text](https://…)` link gets an icon. Internal links, `mailto:`, and image
   links are left alone.
@@ -17,9 +22,6 @@ config, no changes to your content.
 - **Never breaks a build.** No icon, or no network? The link stays as it was.
 - **Works with** [Astro](#astro) (including Astro 7's Sätteri processor), [Next.js](#nextjs),
   [Docusaurus](#docusaurus), and any [unified](#unified) or [rehype](#rehype-on-html) pipeline.
-
-See it live, and read why and how it was built:
-[Favicons Next to External Links, Automatically](https://ihabkhattab.com/blog/favicons-next-to-external-links/).
 
 ## Contents
 
