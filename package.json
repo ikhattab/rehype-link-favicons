@@ -50,7 +50,8 @@
     "typecheck": "tsc",
     "format": "prettier --write .",
     "check": "prettier --check . && tsc && node --test",
-    "demo": "node scripts/demo.js"
+    "demo": "node scripts/demo.js",
+    "site": "node site/build.js"
   },
   "dependencies": {
     "@types/hast": "^3.0.0",
@@ -58,6 +59,8 @@
     "vfile": "^6.0.0"
   },
   "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
     "@types/node": "26.6.11",
     "prettier": "3.10.1",
     "rehype-parse": "9.0.1",
@@ -65,6 +68,8 @@
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
     "satteri": "0.11.7",
+    "simple-icons": "16.41.0",
+    "three": "0.187.0",
     "typescript": "7.0.2",
     "unified": "11.0.5"
   },
