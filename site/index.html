@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>rehype-link-favicons — Tiny icons. Big context.</title>
+    <meta
+      name="description"
+      content="Add favicons to external links in your Markdown at build time. Try the plugin and get started with rehype or Sätteri."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" href="./sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./page.js"></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2" />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#top"
+        ><img src="mark.svg" width="34" height="34" alt="" />rehype-link-favicons</a
+      >
+      <nav aria-label="Main">
+        <a href="#demo">Live demo</a>
+        <a href="#setup">Setup</a>
+        <a href="https://ihabkhattab.com/blog/favicons-next-to-external-links/"
+          >Blog post <svg><use href="#external" /></svg
+        ></a>
+        <a
+          class="repo"
+          href="https://github.com/ikhattab/rehype-link-favicons"
+          aria-label="GitHub repository"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><!-- github --></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="trails" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <path
+              d="M-20 235C124 342 196 145 320 225S244 509 158 445S279 319 292 480S-40 626 55 750Q143 848 205 726T355 599"
+            />
+            <path
+              d="M1460 210C1360 110 1128 146 1115 253S1360 322 1340 449S1070 617 1149 503S1500 650 1271 731Q1141 787 1080 945"
+            />
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <h1>Tiny icons.<br />Big <em>context.</em></h1>
+          <p>
+            A rehype plugin that adds favicons to external links in your Markdown, automatically at
+            build time.
+          </p>
+          <div class="actions">
+            <button class="command" data-copy aria-label="Copy npm install command">
+              <span aria-hidden="true">$</span>
+              <code>npm i rehype-link-favicons</code>
+              <svg><use href="#copy" /></svg>
+            </button>
+            <button class="watch" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" /></svg>
+              Watch demo <small>0:30</small>
+            </button>
+          </div>
+        </div>
+        <a class="scroll" href="#demo"
+          >Scroll to see it in action
+          <svg viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></svg>
+        </a>
+      </section>
+      <div class="flight" aria-hidden="true"><!-- tiles --></div>
+
+      <section id="demo">
+        <div class="reader">
+          <div class="toolbar">
+            <h2>Live demo</h2>
+            <label>Favicons <input type="checkbox" role="switch" checked /></label>
+          </div>
+          <article><!-- article --></article>
+          <div class="note">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="10" width="14" height="11" rx="3" />
+              <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
+            </svg>
+            Icons are embedded in the HTML. Your readers make zero extra requests for them.
+          </div>
+        </div>
+      </section>
+
+      <section id="setup">
+        <h2>Get <em>started.</em></h2>
+        <p>Choose your setup, install the plugin and add it to your config.</p>
+        <div class="editor">
+          <div class="toolbar">
+            <label
+              >Setup
+              <select>
+                <!-- examples -->
+              </select></label
+            >
+            <button data-copy aria-label="Copy code">
+              Copy <svg><use href="#copy" /></svg>
+            </button>
+          </div>
+          <button class="command" data-copy aria-label="Copy install command">
+            <span aria-hidden="true">$</span><code>npm i rehype-link-favicons</code
+            ><svg><use href="#copy" /></svg>
+          </button>
+          <pre tabindex="0"><code></code></pre>
+        </div>
+        <p class="docs">
+          Requires Node.js 20+.
+          <a href="https://github.com/ikhattab/rehype-link-favicons#styling"
+            >Styling and options <svg><use href="#external" /></svg
+          ></a>
+        </p>
+      </section>
+    </main>
+    <footer>
+      <span>Made by <a href="https://ihabkhattab.com">Ihab Khattab</a></span>
+      <a href="https://ihabkhattab.com/blog/favicons-next-to-external-links/"
+        >The story behind the plugin <svg><use href="#external" /></svg
+      ></a>
+      <a href="https://www.npmjs.com/package/rehype-link-favicons"
+        >npm <svg><use href="#external" /></svg
+      ></a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <div role="status"></div>
+    <dialog aria-label="30-second plugin demo">
+      <form method="dialog"><button aria-label="Close video">Close ×</button></form>
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label="External links before and after adding the plugin, followed by installation steps. Music only."
+      ></video>
+    </dialog>
+  </body>
+</html>

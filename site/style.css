@@ -1,0 +1,734 @@
+@font-face {
+  font-family: DM;
+  src: url('./sans.woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument;
+  src: url('./serif.woff2');
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --accent: #fa4d24;
+  --ink: #1b1b1a;
+  --muted: #595852;
+  --paper: #faf9f5;
+  --hair: #deded8;
+  --hero: max(680px, 100svh);
+  font:
+    16px DM,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+pre {
+  margin: 0;
+}
+body {
+  background: radial-gradient(#5e472215 0.85px, transparent 1px) center top / 22px 22px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+a:hover,
+button:hover {
+  color: var(--accent);
+}
+svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.13em;
+}
+.symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+header,
+nav,
+.brand,
+.repo,
+.command,
+.toolbar,
+.toolbar label,
+.toolbar button,
+footer,
+.note {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  width: 100%;
+  padding: clamp(22px, 3.4vh, 46px) 5%;
+}
+header {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+}
+.brand {
+  gap: 10px;
+  font-weight: 760;
+  font-size: 21px;
+  letter-spacing: -0.055em;
+}
+nav {
+  gap: clamp(19px, 2.6vw, 46px);
+  font-size: 15px;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+}
+nav svg,
+footer svg,
+.docs svg {
+  width: 0.9em;
+}
+.repo {
+  gap: 9px;
+  border-radius: 24px;
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 20px;
+}
+.repo:hover {
+  background: #40403e;
+  color: white;
+}
+.repo svg {
+  stroke: none;
+  fill: currentColor;
+  width: 19px;
+  height: 19px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: var(--hero);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.trails,
+.flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.trails svg {
+  width: 100%;
+  height: 100%;
+  stroke: #b7b5ab;
+  stroke-dasharray: 5 7;
+  stroke-width: 1.5;
+}
+.hero-copy {
+  position: relative;
+  margin-top: 2vh;
+}
+h1,
+h2 {
+  letter-spacing: -0.068em;
+  font-weight: 680;
+  line-height: 0.94;
+}
+h1 {
+  font-size: min(10vw, 16vh, 190px);
+  font-size: clamp(84px, min(10vw, 16svh), 190px);
+  padding-right: 0.04em;
+}
+em {
+  font:
+    italic 1.13em/0.81 Instrument,
+    serif;
+  color: var(--accent);
+  letter-spacing: -0.045em;
+}
+.hero p,
+#setup p {
+  font-size: clamp(18px, 1.45vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: var(--muted);
+}
+.hero p {
+  max-width: min(25em, 45vw);
+  margin: clamp(24px, 4vh, 48px) auto 0;
+  text-wrap: balance;
+}
+.command {
+  justify-content: center;
+  gap: 14px;
+  background: var(--ink);
+  color: white;
+  padding: 19px 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  text-align: left;
+}
+.hero .command {
+  box-shadow:
+    0 3px 0 #000,
+    0 8px 15px #26170118;
+}
+.hero .command:hover {
+  background: #313131;
+  color: white;
+}
+.hero .command:active {
+  transform: translateY(2px);
+}
+.command span {
+  color: #ff704e;
+  font-family: monospace;
+}
+.command svg,
+.toolbar svg {
+  height: 19px;
+  width: 19px;
+  color: #ccc;
+  margin-left: 10px;
+}
+code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-size: 0.95em;
+  letter-spacing: -0.025em;
+}
+.actions,
+.watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.actions {
+  margin: 32px auto 0;
+  gap: 14px;
+}
+.watch {
+  gap: 8px;
+  padding: 0 20px;
+  height: 59px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #dcdad3;
+  box-shadow: 0 3px 3px #35250108;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.watch svg {
+  fill: currentColor;
+  stroke-width: 2.5;
+}
+.watch small {
+  color: var(--muted);
+  font-weight: 450;
+}
+dialog {
+  width: min(1040px, 95vw);
+  max-width: none;
+  background: #141414;
+  color: white;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #151411bf;
+  backdrop-filter: blur(8px);
+}
+dialog form {
+  text-align: right;
+}
+dialog button {
+  padding: 12px 20px;
+}
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 78svh;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.scroll {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  position: absolute;
+  bottom: 4.5%;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  font-weight: 520;
+}
+.scroll svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.7;
+}
+
+/* Favicon positions and static fallback */
+.flight {
+  height: var(--hero);
+  z-index: 2;
+  overflow: visible;
+}
+.flight:not(.flying) canvas {
+  visibility: hidden;
+}
+main {
+  overflow-x: clip;
+}
+
+.tile {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(var(--size), 16svh, 165px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.tile img {
+  display: block;
+  width: 100%;
+  border-radius: 22%;
+  transform: rotate(var(--turn));
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    0 4px 1px #0003,
+    0 9px 0 var(--edge, #d7d6d2),
+    0 22px 32px #2e1d1129;
+}
+.github {
+  --x: 21%;
+  --y: 26%;
+  --size: 8.6vw;
+  --turn: -16deg;
+  --edge: #111;
+}
+.bluesky {
+  --x: 9%;
+  --y: 49%;
+  --size: 6.6vw;
+  --turn: 14deg;
+  --edge: #0369c8;
+}
+.youtube {
+  --x: 23%;
+  --y: 65%;
+  --size: 5vw;
+  --turn: 10deg;
+}
+.figma {
+  --x: 14%;
+  --y: 81%;
+  --size: 7.1vw;
+  --turn: -12deg;
+  --edge: #111;
+}
+.notion {
+  --x: 79%;
+  --y: 26%;
+  --size: 8vw;
+  --turn: 14deg;
+}
+.spotify {
+  --x: 91%;
+  --y: 48%;
+  --size: 7.4vw;
+  --turn: -16deg;
+  --edge: #16a149;
+}
+.discord {
+  --x: 77%;
+  --y: 64%;
+  --size: 5.5vw;
+  --turn: -9deg;
+  --edge: #3b45ce;
+}
+.reddit {
+  --x: 87%;
+  --y: 81%;
+  --size: 6.6vw;
+  --turn: 16deg;
+  --edge: #db3702;
+}
+.flight canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flying .tile img,
+.flying + #demo .link-favicon {
+  visibility: hidden;
+}
+.flying .tile:before {
+  content: '';
+  position: absolute;
+  inset: 13% 5% -14%;
+  background: #26180840;
+  border-radius: 30%;
+  filter: blur(min(1.1vw, 20px));
+  opacity: var(--shadow);
+}
+.landed .tile {
+  visibility: hidden;
+}
+
+/* Live preview */
+#demo {
+  min-height: var(--hero);
+  display: grid;
+  place-items: center;
+  padding: 80px 5%;
+}
+.reader,
+#setup {
+  width: min(860px, 100%);
+  margin: auto;
+}
+.reader {
+  border-radius: 26px;
+  background: #fff;
+  box-shadow:
+    0 18px 70px #3525010c,
+    0 2px 5px #35250108;
+  border: 1px solid var(--hair);
+}
+.toolbar {
+  justify-content: space-between;
+  padding: 22px 32px;
+  font-size: 16px;
+  font-weight: 550;
+  border-bottom: 1px solid var(--hair);
+}
+.toolbar h2 {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.toolbar label {
+  gap: 12px;
+  cursor: pointer;
+}
+input[type='checkbox'] {
+  appearance: none;
+  width: 44px;
+  background: #bbb;
+  border-radius: 24px;
+  margin: 0;
+  padding: 3px;
+}
+input:checked {
+  background: var(--accent);
+}
+input:before {
+  content: '';
+  display: block;
+  background: #fff;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+input:checked:before {
+  margin-left: auto;
+}
+article {
+  padding: clamp(24px, 5vw, 64px);
+  font-size: clamp(22px, 2.15vw, 32px);
+  line-height: 1.6;
+  letter-spacing: -0.03em;
+}
+article p + p {
+  margin-top: 1em;
+}
+article a,
+footer a,
+.docs a {
+  text-decoration: underline;
+  text-decoration-color: #ffad96;
+  text-underline-offset: 0.16em;
+}
+article a {
+  white-space: nowrap;
+  font-weight: 570;
+}
+.link-favicon {
+  width: 0.93em;
+  height: 0.93em;
+  vertical-align: -0.1em;
+  margin-right: 0.22em;
+}
+.reader:has(input:not(:checked)) .link-favicon {
+  display: none;
+}
+.note {
+  border-top: 1px solid var(--hair);
+  color: var(--muted);
+  gap: 10px;
+  padding: 22px 32px;
+  font-size: 15px;
+}
+.note svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Setup examples */
+#setup {
+  padding: 10vh 5% 15vh;
+  text-align: center;
+  box-sizing: content-box;
+  width: min(860px, 90%);
+}
+#setup h2 {
+  font-size: clamp(60px, 8vw, 104px);
+  margin-bottom: 24px;
+}
+.editor {
+  text-align: left;
+  margin: 40px auto 24px;
+  border-radius: 20px;
+  color: #fff;
+  background: var(--ink);
+  overflow: hidden;
+  --hair: #ffffff25;
+}
+.editor .command {
+  width: 100%;
+  justify-content: start;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  padding: 22px 32px;
+}
+.editor .command svg {
+  margin-left: auto;
+  flex: none;
+}
+select {
+  padding: 6px 12px;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 8px;
+}
+pre {
+  overflow: auto;
+  padding: 32px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #f6f3e9;
+}
+#setup .docs,
+footer {
+  font-size: 15px;
+}
+footer {
+  border-top: 1px solid var(--hair);
+  flex-wrap: wrap;
+  gap: 22px;
+}
+[role='status']:not(:empty) {
+  position: fixed;
+  z-index: 4;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (min-width: 741px) and (max-width: 1140px) {
+  .watch small {
+    display: none;
+  }
+  .watch {
+    padding: 0 12px;
+  }
+  .hero .command {
+    padding: 18px 16px;
+  }
+  .youtube {
+    --x: 18%;
+  }
+  .discord {
+    --x: 82%;
+  }
+}
+@media (max-width: 950px) {
+  h1 {
+    font-size: 10vw;
+  }
+  .hero p {
+    max-width: 49vw;
+  }
+  .hero .command {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .watch {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    height: 30px;
+  }
+  .watch small {
+    display: inline;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --hero: max(730px, 100svh);
+  }
+  nav > a:not(.repo),
+  .repo span {
+    display: none;
+  }
+  .repo {
+    padding: 10px;
+  }
+  header {
+    padding: 18px 5%;
+  }
+  .brand img {
+    width: 29px;
+    height: 29px;
+  }
+  .hero-copy {
+    margin-top: 0;
+  }
+  h1 {
+    font-size: min(17vw, max(64px, 10svh));
+  }
+  .hero p {
+    font-size: 17px;
+    max-width: min(89vw, 405px);
+    margin-top: 23px;
+  }
+  .command,
+  .hero .command,
+  .editor .command {
+    font-size: clamp(11px, 3.35vw, 15px);
+    padding: 16px;
+    gap: 9px;
+  }
+  .actions {
+    margin-top: 22px;
+    gap: 12px;
+  }
+  .hero .command {
+    margin: 0;
+    padding: 15px;
+  }
+  .watch {
+    font-size: 14px;
+  }
+
+  .trails svg {
+    display: none;
+  }
+  .tile {
+    width: min(var(--size), 10svh);
+  }
+  .github {
+    --x: 19%;
+    --y: 20%;
+    --size: 16vw;
+  }
+  .bluesky {
+    --x: 12%;
+    --y: 77%;
+    --size: 13vw;
+  }
+  .notion {
+    --x: 82%;
+    --y: 20%;
+    --size: 15vw;
+  }
+  .figma {
+    --x: 35%;
+    --y: 83%;
+    --size: 13vw;
+  }
+  .spotify {
+    --x: 61%;
+    --y: 17%;
+    --size: 12vw;
+  }
+  .discord {
+    --x: 64%;
+    --y: 82%;
+    --size: 11vw;
+  }
+  .youtube {
+    --x: 40%;
+    --y: 16%;
+    --size: 10vw;
+  }
+  .reddit {
+    --x: 87%;
+    --y: 78%;
+    --size: 14vw;
+  }
+  .toolbar,
+  .note,
+  pre {
+    padding: 18px;
+    font-size: 14px;
+  }
+  .scroll {
+    bottom: 3%;
+    font-size: 13px;
+  }
+  footer {
+    flex-direction: column;
+  }
+}

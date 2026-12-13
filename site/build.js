@@ -1,0 +1,106 @@
+import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises'
+import rehypeStringify from 'rehype-stringify'
+import remarkParse from 'remark-parse'
+import remarkRehype from 'remark-rehype'
+import {unified} from 'unified'
+import rehypeLinkFavicons from '../index.js'
+
+const article = `
+I keep project notes in [Notion](https://notion.so), design in [Figma](https://figma.com),
+and ship code on [GitHub](https://github.com). My coding playlist lives on [Spotify](https://spotify.com).
+
+When I get stuck, I look for a walkthrough on [YouTube](https://youtube.com) or ask
+around on [Discord](https://discord.com). Then I share the result on
+[Bluesky](https://bsky.app) and [Reddit](https://reddit.com).
+`
+
+// Each entry is a tile color, foreground color, and the printed logo's width.
+const artwork = {
+  github: ['#202124', 'white', 68],
+  bluesky: ['#1689ff', 'white', 66],
+  youtube: ['#ffffff', '#ff0033', 72],
+  figma: ['#242426', '', 70],
+  notion: ['#ffffff', '#151515', 65],
+  spotify: ['#1ed760', '#0d1511', 70],
+  discord: ['#5865f2', 'white', 68],
+  reddit: ['#ff500b', 'white', 70]
+}
+
+await mkdir('dist', {recursive: true})
+for (const file of ['style.css', 'page.js', 'scene.js', 'mark.svg', 'reel.mp4']) {
+  await copyFile('site/' + file, 'dist/' + file)
+}
+for (const [asset, name] of Object.entries({
+  'three/build/three.module.js': 'three.module.js',
+  'three/build/three.core.js': 'three.core.js',
+  'three/LICENSE': 'three-license.txt',
+  '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2': 'sans.woff2',
+  '@fontsource-variable/dm-sans/LICENSE': 'sans-license.txt',
+  '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2': 'serif.woff2',
+  '@fontsource/instrument-serif/LICENSE': 'serif-license.txt',
+  'simple-icons/LICENSE.md': 'icons-license.txt'
+})) {
+  await copyFile('node_modules/' + asset, 'dist/' + name)
+}
+
+async function logoPath(name) {
+  const file = await readFile('node_modules/simple-icons/icons/' + name + '.svg', 'utf8')
+  return file.split('</title>')[1].split('</svg>')[0]
+}
+
+const icons = new Map()
+let tiles = ''
+for (const [name, [base, ink, width]] of Object.entries(artwork)) {
+  const logo =
+    name === 'figma'
+      ? `
+    <path fill="#f24e1e" d="M12 0H8a4 4 0 0 0 0 8h4Z"/>
+    <path fill="#ff7262" d="M12 0h4a4 4 0 0 1 0 8h-4Z"/>
+    <path fill="#a259ff" d="M12 8H8a4 4 0 0 0 0 8h4Z"/>
+    <circle fill="#1abcfe" cx="16" cy="12" r="4"/>
+    <path fill="#0acf83" d="M12 16H8a4 4 0 1 0 4 4Z"/>`
+      : await logoPath(name)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="21" fill="${base}"/>
+    <g fill="${ink || 'none'}" transform="translate(${(100 - width) / 2} ${(100 - width) / 2}) scale(${width / 24})">${logo}</g>
+  </svg>`
+  icons.set(name, svg)
+  const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
+  tiles += `<div class="tile ${name}" data-color="${base}">
+    <img alt="" src="${src}" />
+  </div>`
+}
+
+// Use the real transformer, with local artwork so the demo builds even offline.
+const html = await unified()
+  .use(remarkParse)
+  .use(remarkRehype)
+  .use(rehypeLinkFavicons, {
+    cacheDir: false,
+    providers: [(host) => (host === 'bsky.app' ? 'bluesky' : host.split('.')[0])],
+    fetch: async (name) =>
+      new Response(icons.get(name), {headers: {'Content-Type': 'image/svg+xml'}})
+  })
+  .use(rehypeStringify)
+  .process(article)
+if (String(html).split('class="link-favicon"').length !== icons.size + 1) {
+  throw new Error('Every demo link should have an inline favicon')
+}
+
+// Keep the setup examples in sync with the package documentation.
+const readme = await readFile('README.md', 'utf8')
+const examples = ['Astro', 'Next.js', 'Docusaurus', 'unified'].map((name) => {
+  const section = readme.split('### ' + name + '\n')[1].split('\n##')[0]
+  const code = section.split('```js\n')[1].split('\n```')[0]
+  return `<option>${name}</option><template>${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</template>`
+})
+const template = await readFile('site/index.html', 'utf8')
+await writeFile(
+  'dist/index.html',
+  template
+    .replace('<!-- github -->', await logoPath('github'))
+    .replace('<!-- tiles -->', tiles)
+    .replace('<!-- article -->', String(html))
+    .replace('<!-- examples -->', examples.join(''))
+)
+console.log('Built dist/index.html')
