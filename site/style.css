@@ -415,6 +415,8 @@ main {
   min-height: var(--hero);
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 24px;
   padding: 80px 5%;
 }
 .reader,
@@ -477,6 +479,7 @@ article p + p {
   margin-top: 1em;
 }
 article a,
+.tutorial a,
 footer a,
 .docs a {
   text-decoration: underline;
@@ -507,6 +510,21 @@ article a {
   flex: none;
   width: 20px;
   height: 20px;
+}
+
+.tutorial {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+}
+.tutorial a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tutorial a:not(:hover) {
+  color: var(--ink);
 }
 
 /* Setup examples */
