@@ -540,6 +540,34 @@ article a {
   margin-left: auto;
   flex: none;
 }
+.copy-actions {
+  display: flex;
+  gap: 24px;
+  font-size: 15px;
+}
+.copy-actions [data-copy='prompt'] {
+  gap: 8px;
+  padding: 10px 14px;
+  color: #ffad96;
+  border-radius: 9px;
+  background: #fa4d241a;
+  border: 1px solid #fa4d2455;
+}
+.copy-actions [data-copy='prompt']:hover {
+  background: #fa4d2433;
+}
+.copy-actions [data-copy='prompt'] svg {
+  color: inherit;
+  margin: 0;
+}
+.editor textarea {
+  width: 100%;
+  padding: 18px;
+  font: inherit;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
 select {
   padding: 6px 12px;
   background: #333;
@@ -625,6 +653,22 @@ footer {
   }
 }
 @media (max-width: 740px) {
+  .editor .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .editor select {
+    flex: 1;
+  }
+  .copy-actions {
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .copy-actions [data-copy='prompt'] {
+    padding: 10px;
+  }
   :root {
     --hero: max(730px, 100svh);
   }
@@ -730,5 +774,10 @@ footer {
   }
   footer {
     flex-direction: column;
+  }
+}
+@media (max-width: 375px) {
+  .copy-actions svg {
+    display: none;
   }
 }
