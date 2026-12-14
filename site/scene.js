@@ -1,4 +1,4 @@
-import * as THREE from './three.module.js'
+import * as THREE from 'three'
 
 // One unit wide, with a broad radius around the face and a smaller bevel around the rim.
 function keycap() {

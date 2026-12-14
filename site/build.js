@@ -1,4 +1,5 @@
 import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises'
+import {build} from 'esbuild'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
@@ -27,12 +28,18 @@ const artwork = {
 }
 
 await mkdir('dist', {recursive: true})
-for (const file of ['style.css', 'page.js', 'scene.js', 'mark.svg', 'reel.mp4']) {
+// Keep the animation separate so page.js can skip it for reduced motion or no WebGL 2.
+await build({
+  entryPoints: ['site/scene.js'],
+  outfile: 'dist/scene.js',
+  format: 'esm',
+  bundle: true,
+  minify: true
+})
+for (const file of ['style.css', 'page.js', 'mark.svg', 'reel.mp4']) {
   await copyFile('site/' + file, 'dist/' + file)
 }
 for (const [asset, name] of Object.entries({
-  'three/build/three.module.js': 'three.module.js',
-  'three/build/three.core.js': 'three.core.js',
   'three/LICENSE': 'three-license.txt',
   '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2': 'sans.woff2',
   '@fontsource-variable/dm-sans/LICENSE': 'sans-license.txt',
