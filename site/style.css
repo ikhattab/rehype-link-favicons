@@ -233,6 +233,31 @@ code {
   margin: 32px auto 0;
   gap: 14px;
 }
+.benefits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 26px auto 0;
+  font-size: clamp(14px, 1.1vw, 17px);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.benefits strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.benefits li + li::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 .watch {
   gap: 8px;
   padding: 0 20px;
@@ -673,7 +698,7 @@ footer {
     scroll-behavior: smooth;
   }
 }
-@media (min-width: 741px) and (max-width: 1140px) {
+@media (min-width: 741px) and (max-width: 1240px) {
   .watch small {
     display: none;
   }
@@ -683,6 +708,12 @@ footer {
   .hero .command {
     padding: 18px 16px;
   }
+  .github {
+    --x: 19%;
+  }
+  .notion {
+    --x: 81%;
+  }
   .youtube {
     --x: 18%;
   }
@@ -691,6 +722,21 @@ footer {
   }
 }
 @media (max-width: 950px) {
+  .benefits {
+    margin-top: 18px;
+    line-height: 1.4;
+  }
+  .benefits strong {
+    display: block;
+  }
+  .benefits li + li::before {
+    display: none;
+  }
+  .benefits li + li {
+    border-left: 1px solid var(--hair);
+    padding-left: min(3vw, 20px);
+    margin-left: min(3vw, 20px);
+  }
   h1 {
     font-size: 10vw;
   }
@@ -746,7 +792,7 @@ footer {
     padding: 10px;
   }
   :root {
-    --hero: max(730px, 100svh);
+    --hero: max(790px, 100svh);
   }
   nav > a:not(.repo),
   .repo span {
@@ -764,6 +810,9 @@ footer {
   }
   .hero-copy {
     margin-top: 0;
+  }
+  .benefits {
+    font-size: clamp(12px, 3.4vw, 14px);
   }
   h1 {
     font-size: min(17vw, max(64px, 10svh));
@@ -800,17 +849,17 @@ footer {
   }
   .github {
     --x: 19%;
-    --y: 20%;
+    --y: 17%;
     --size: 16vw;
   }
   .bluesky {
     --x: 12%;
-    --y: 77%;
+    --y: 81%;
     --size: 13vw;
   }
   .notion {
     --x: 82%;
-    --y: 20%;
+    --y: 17%;
     --size: 15vw;
   }
   .figma {
@@ -835,7 +884,7 @@ footer {
   }
   .reddit {
     --x: 87%;
-    --y: 78%;
+    --y: 81%;
     --size: 14vw;
   }
   .toolbar,
