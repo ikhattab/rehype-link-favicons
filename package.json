@@ -1,13 +1,16 @@
 {
   "name": "rehype-link-favicons",
-  "version": "0.1.2",
-  "description": "Show the favicon of the linked site next to external links, downloaded and inlined at build time. For rehype and Sätteri (Astro 7).",
+  "version": "0.2.0",
+  "description": "Add favicons to external links at build time. A CLI for static HTML, including Jekyll, and plugins for rehype and Sätteri.",
   "keywords": [
     "rehype",
     "rehype-plugin",
     "unified",
     "hast",
     "favicon",
+    "cli",
+    "html",
+    "jekyll",
     "link",
     "external-links",
     "markdown",
@@ -24,6 +27,9 @@
   "bugs": "https://github.com/ikhattab/rehype-link-favicons/issues",
   "homepage": "https://ikhattab.github.io/rehype-link-favicons/",
   "type": "module",
+  "bin": {
+    "rehype-link-favicons": "lib/cli.js"
+  },
   "sideEffects": false,
   "exports": {
     ".": {
@@ -55,6 +61,9 @@
   },
   "dependencies": {
     "@types/hast": "^3.0.0",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-html": "^9.0.5",
+    "tinyglobby": "^0.2.17",
     "unist-util-visit": "^5.0.0",
     "vfile": "^6.0.0"
   },
