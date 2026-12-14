@@ -71,6 +71,7 @@
     "@fontsource-variable/dm-sans": "5.3.1",
     "@fontsource/instrument-serif": "5.3.1",
     "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
     "prettier": "3.10.1",
     "rehype-parse": "9.0.1",
     "rehype-stringify": "10.0.1",
