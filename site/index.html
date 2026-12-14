@@ -6,7 +6,7 @@
     <title>rehype-link-favicons — Tiny icons. Big context.</title>
     <meta
       name="description"
-      content="Add favicons to external links in your Markdown at build time. Try the plugin and get started with rehype or Sätteri."
+      content="Add favicons to external links on any static site. Run the CLI on HTML from Jekyll or use a Markdown plugin for rehype or Sätteri."
     />
     <link rel="icon" href="./mark.svg" />
     <link rel="preload" href="./sans.woff2" as="font" type="font/woff2" crossorigin />
@@ -59,8 +59,8 @@
         <div class="hero-copy">
           <h1>Tiny icons.<br />Big <em>context.</em></h1>
           <p>
-            A rehype plugin that adds favicons to external links in your Markdown, automatically at
-            build time.
+            Add favicons to external links on any static site. Run the CLI on HTML or use the
+            Markdown plugin.
           </p>
           <div class="actions">
             <button class="command" data-copy aria-label="Copy npm install command">
@@ -107,15 +107,13 @@
 
       <section id="setup">
         <h2>Get <em>started.</em></h2>
-        <p>Choose your setup, then copy the code or a prompt for your coding assistant.</p>
+        <p>Choose your setup to copy the code or a prompt for your coding assistant.</p>
+        <div class="setups" role="radiogroup" aria-label="Setup">
+          <!-- examples -->
+        </div>
         <div class="editor">
           <div class="toolbar">
-            <label
-              >Setup
-              <select>
-                <!-- examples -->
-              </select></label
-            >
+            <span class="filename"></span>
             <div class="copy-actions">
               <button data-copy>
                 Copy code <svg><use href="#copy" /></svg>
@@ -134,6 +132,7 @@
             ><svg><use href="#copy" /></svg>
           </button>
           <pre tabindex="0"><code></code></pre>
+          <div class="hint" hidden></div>
         </div>
         <p class="docs">
           Requires Node.js 20+.

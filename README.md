@@ -9,18 +9,23 @@
 [Why I built this](https://ihabkhattab.com/blog/favicons-next-to-external-links/) ·
 [npm](https://www.npmjs.com/package/rehype-link-favicons)
 
-Show the favicon of the linked site next to every external link in your Markdown. One line of
-config, no changes to your content.
+Add favicons to external links on any static website. Run the CLI on your HTML after building
+your site, or use the plugin in your Markdown pipeline.
+
+```sh
+npx rehype-link-favicons "_site/**/*.html"
+```
 
 [![Open the live demo. External links with favicons in light and dark themes.](https://raw.githubusercontent.com/ikhattab/rehype-link-favicons/main/.github/assets/hero.png)](https://ikhattab.github.io/rehype-link-favicons/)
 
-- **Automatic.** Every `[text](https://…)` link gets an icon. Internal links, `mailto:`, and image
-  links are left alone.
+- **Automatic.** Works on absolute HTTP and HTTPS text links. Relative links, `mailto:`, and
+  image links are left alone. Skip your own domain with `--ignore-host example.com`.
 - **Private and offline-safe.** Icons are downloaded **at build time** and embedded in the page.
   Your readers never make a request to Google or anyone else.
 - **Fast rebuilds.** Each site's icon is fetched once and cached on disk.
-- **Never breaks a build.** No icon, or no network? The link stays as it was.
-- **Works with** [Astro](#astro) (including Astro 7's Sätteri processor), [Next.js](#nextjs),
+- **Graceful fallback.** No icon, or no network? The link stays as it was.
+- **CLI** for [plain HTML](#static-html), [Jekyll](#jekyll), Hugo, Eleventy, and other static sites.
+- **Plugins** for [Astro](#astro) (including Astro 7's Sätteri processor), [Next.js](#nextjs),
   [Docusaurus](#docusaurus), and any [unified](#unified) or [rehype](#rehype-on-html) pipeline.
 
 ## Contents
@@ -28,6 +33,8 @@ config, no changes to your content.
 - [Before and after](#before-and-after)
 - [Install](#install)
 - [Quick start](#quick-start)
+  - [Static HTML](#static-html)
+  - [Jekyll](#jekyll)
   - [Astro](#astro)
   - [Next.js](#nextjs)
   - [Docusaurus](#docusaurus)
@@ -68,6 +75,52 @@ npm install rehype-link-favicons
 Requires Node.js 20 or later. The package is ESM only.
 
 ## Quick start
+
+### Static HTML
+
+Run the command after your build, before deployment. Replace `dist` with your output directory
+or a single file such as `index.html`. The CLI updates matching HTML files **in place**.
+
+```sh
+npx rehype-link-favicons dist
+```
+
+Directories include nested `.html` and `.htm` files. You can also pass multiple paths or quoted
+globs. Use UTF-8 HTML. Only the new image tags are inserted, so existing markup and whitespace
+stay intact. Running the command again skips links that already have icons.
+
+```sh
+npx rehype-link-favicons dist --dry-run
+npx rehype-link-favicons "public/**/*.html" --ignore-host example.com
+npx rehype-link-favicons index.html about.html --position end --size 20
+```
+
+| Flag                    | Effect                                                                       |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `--dry-run`             | Count eligible links by file without downloading icons or writing files.     |
+| `--ignore-host HOST`    | Skip a domain and its subdomains. Repeat for more domains.                   |
+| `--position start\|end` | Place icons before (default) or after link text.                             |
+| `--size PIXELS`         | Set width and height in pixels (default 16).                                 |
+| `--cache-dir PATH`      | Choose where to cache downloaded icons.                                      |
+| `--no-inline`           | Have visitors' browsers request icons from Google instead of embedding them. |
+| `-h`, `--help`          | Show usage and examples.                                                     |
+
+The command exits with an error if no HTML files match. Links added later by browser JavaScript
+are outside the build step. For pages that hydrate in the browser, use the framework's Markdown
+plugin so the server and client render the same markup.
+
+### Jekyll
+
+Run both commands in your build script or CI job, then deploy the updated `_site` folder.
+
+```sh
+bundle exec jekyll build
+npx rehype-link-favicons "_site/**/*.html"
+```
+
+If you set a custom Jekyll destination, adjust the path. Run the CLI after each build because
+Jekyll regenerates the pages. Your Markdown and Liquid templates stay untouched. Add the
+[CSS](#styling) to your theme to match the icon size to your text.
 
 ### Astro
 

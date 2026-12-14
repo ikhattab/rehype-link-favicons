@@ -89,11 +89,27 @@ if (String(html).split('class="link-favicon"').length !== icons.size + 1) {
 
 // Keep the setup examples in sync with the package documentation.
 const readme = await readFile('README.md', 'utf8')
-const examples = ['Astro', 'Next.js', 'Docusaurus', 'unified'].map((name) => {
+const examples = []
+for (const [name, icon, filename] of [
+  ['Static HTML', 'html5', 'Terminal'],
+  ['Jekyll', 'jekyll', 'Terminal'],
+  ['Astro', 'astro', 'astro.config.mjs'],
+  ['Next.js', 'nextdotjs', 'next.config.mjs'],
+  ['Docusaurus', 'docusaurus', 'docusaurus.config.js'],
+  ['unified', null, 'JavaScript']
+]) {
   const section = readme.split('### ' + name + '\n')[1].split('\n##')[0]
-  const code = section.split('```js\n')[1].split('\n```')[0]
-  return `<option>${name}</option><template>${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</template>`
-})
+  const language = filename === 'Terminal' ? 'sh' : 'js'
+  const code = section.split('```' + language + '\n')[1].split('\n```')[0]
+  const mark = icon
+    ? await logoPath(icon)
+    : '<path fill="none" stroke="currentColor" d="M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18"/>'
+  examples.push(`<label>
+    <input type="radio" name="setup" value="${name}" data-file="${filename}" ${examples.length ? '' : 'checked'}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">${mark}</svg>${name}
+    <template>${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</template>
+  </label>`)
+}
 const template = await readFile('site/index.html', 'utf8')
 await writeFile(
   'dist/index.html',
