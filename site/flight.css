@@ -1,4 +1,4 @@
-/* Scroll-driven alternative to scene.js. The existing static tiles are the fallback. */
+/* Scroll-driven alternative to scene.js. */
 @property --t {
   syntax: '<number>';
   inherits: true;
@@ -43,7 +43,7 @@
         animation-timing-function: steps(1, end);
       }
       .css-flight {
-        /* Let the tiles share a containing block with their anchors in the article. */
+        /* Share the anchors' containing block. */
         display: contents;
         --p: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
         --rest: calc(1 - var(--p));
@@ -51,7 +51,7 @@
         --across: calc(var(--p) * var(--p));
       }
       .tile {
-        /* The destination stays in layout, hidden until the last frame. */
+        /* Fly even while the anchor is hidden. */
         position-visibility: always;
         z-index: 2;
         --start: min(var(--size), 16svh, 165px);
@@ -82,9 +82,11 @@
         border-radius: 30%;
         filter: blur(min(1.1vw, 20px));
         opacity: var(--rest);
+        /* Isolate the blur from the rotating cap in WebKit. */
+        will-change: transform;
       }
 
-      /* Diffuse face colors and the shaded lower rim under the warm key light. */
+      /* Face and rim colors */
       .notion,
       .youtube {
         --face: #ece4de;
@@ -126,7 +128,7 @@
         --edge: #303288;
       }
 
-      /* Orthographic ZXY rotation. Use one em as the width of the whole cap. */
+      /* One em is the cap width. */
       .cap {
         --tilt: calc((0.27 - var(--arc) * 0.8) * var(--rest) * 1rad);
         --yaw: calc((var(--turn) * 1.3 + var(--side) * var(--arc) * 0.65rad) * var(--rest));
@@ -135,14 +137,31 @@
         font-size: calc(var(--start) * var(--rest) + 0.93 * clamp(22px, 2.15vw, 32px) * var(--p));
         position: absolute;
         inset: 0;
-        /* Project each layer separately so WebKit can’t flatten the depth. */
-        --pose: rotateZ(calc(var(--turn) * var(--rest))) rotateX(var(--tilt)) rotateY(var(--yaw));
+        /* Project rotateX(tilt) rotateY(yaw) onto the screen once per cap. */
+        transform: rotate(calc(var(--turn) * var(--rest)))
+          matrix(
+            cos(var(--yaw)),
+            calc(sin(var(--tilt)) * sin(var(--yaw))),
+            0,
+            cos(var(--tilt)),
+            0,
+            0
+          );
+        /* Local shift per unit of depth before the shared transform. */
+        --dx: tan(var(--yaw));
+        --dy: calc(-1 * tan(var(--tilt)) / cos(var(--yaw)));
+      }
+      .cap::before,
+      .cap::after,
+      .cap span,
+      .cap img {
+        position: absolute;
+        transform: translate(calc(var(--depth) * var(--dx)), calc(var(--depth) * var(--dy)));
       }
       .cap::before,
       .cap::after,
       .cap span {
         content: '';
-        position: absolute;
         --i: 0;
         --angle: calc(var(--i) * 15deg);
         --inset: calc(0.08em * (1 - cos(var(--angle))));
@@ -151,7 +170,6 @@
         --coat: color-mix(in srgb, var(--lit) var(--blend), transparent);
         inset: var(--inset);
         border-radius: calc(0.22em - var(--inset));
-        transform: var(--pose) translateZ(var(--depth));
         background:
           var(--specular, none), var(--light, none), linear-gradient(var(--coat), var(--coat)),
           conic-gradient(
@@ -165,7 +183,7 @@
       .cap span {
         z-index: 1;
       }
-      /* The bright streak moves onto the exposed side as the cap tips forward. */
+      /* Moving highlights */
       .cap span:nth-child(2) {
         --specular: radial-gradient(
           ellipse 3% 7% at 97% 10%,
@@ -204,10 +222,9 @@
         );
       }
       .cap img {
-        position: absolute;
         z-index: 2;
         inset: 0;
-        transform: var(--pose) translateZ(0.14em);
+        --depth: 0.14em;
         clip-path: inset(8% round 14%);
         box-shadow: none;
         filter: contrast(calc(var(--contrast, 0.85) + 0.06 * var(--arc)))
