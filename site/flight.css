@@ -1,0 +1,224 @@
+/* Scroll-driven alternative to scene.js. The existing static tiles are the fallback. */
+@property --t {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes fly {
+  from {
+    --t: 0;
+    visibility: visible;
+  }
+  to {
+    --t: 1;
+    visibility: hidden;
+  }
+}
+
+@keyframes reveal {
+  from {
+    visibility: hidden;
+  }
+  to {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root)) and (top: anchor(center)) and
+    (width: anchor-size(width)) and (opacity: calc(1rad / 1rad)) and (position-visibility: always) {
+    main:has(#demo input:checked) {
+      .hero {
+        anchor-name: --hero;
+      }
+      .css-flight,
+      .link-favicon {
+        animation: fly auto linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px calc(var(--hero) * 0.78);
+      }
+      .link-favicon {
+        animation-name: reveal;
+        animation-timing-function: steps(1, end);
+      }
+      .css-flight {
+        /* Let the tiles share a containing block with their anchors in the article. */
+        display: contents;
+        --p: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));
+        --rest: calc(1 - var(--p));
+        --arc: sin(calc(180deg * var(--p)));
+        --across: calc(var(--p) * var(--p));
+      }
+      .tile {
+        /* The destination stays in layout, hidden until the last frame. */
+        position-visibility: always;
+        z-index: 2;
+        --start: min(var(--size), 16svh, 165px);
+        --side: -1;
+        left: calc(
+          var(--x) * (1 - var(--across)) + anchor(center) * var(--across) + var(--side) *
+            var(--arc) * var(--start) * 0.36
+        );
+        top: calc(
+          anchor(--hero var(--y)) * var(--rest) + anchor(center) * var(--p) + var(--arc) *
+            var(--start) * (var(--turn) / 1rad) * 3
+        );
+        width: calc(var(--start) * var(--rest) + anchor-size(width) * var(--p));
+      }
+      :is(.notion, .spotify, .discord, .reddit) {
+        --side: 1;
+      }
+      @media (max-width: 740px) {
+        .tile {
+          --start: min(var(--size), 10svh);
+        }
+      }
+      .tile::before {
+        content: '';
+        position: absolute;
+        inset: 13% 5% -14%;
+        background: #26180840;
+        border-radius: 30%;
+        filter: blur(min(1.1vw, 20px));
+        opacity: var(--rest);
+      }
+
+      /* Diffuse face colors and the shaded lower rim under the warm key light. */
+      .notion,
+      .youtube {
+        --face: #ece4de;
+        --edge: #ad9b8c;
+        --contrast: 0.93;
+        --light: linear-gradient(165deg, white 7%, transparent 40%);
+        --shade: 60%;
+      }
+      .youtube {
+        --face: #f3ece5;
+        --contrast: 0.89;
+      }
+      .spotify {
+        --face: #32d361;
+        --edge: #118335;
+        --contrast: 0.78;
+      }
+      .github,
+      .figma {
+        --face: #343333;
+        --edge: #121010;
+      }
+      .figma {
+        --face: #3d3b3b;
+        --contrast: 0.79;
+      }
+      .bluesky {
+        --face: #1d7bde;
+        --edge: #094c84;
+        --contrast: 0.94;
+      }
+      .reddit {
+        --face: #e84713;
+        --edge: #9e2d02;
+        --contrast: 0.94;
+      }
+      .discord {
+        --face: #666eea;
+        --edge: #303288;
+      }
+
+      /* Orthographic ZXY rotation. Use one em as the width of the whole cap. */
+      .cap {
+        --tilt: calc((0.27 - var(--arc) * 0.8) * var(--rest) * 1rad);
+        --yaw: calc((var(--turn) * 1.3 + var(--side) * var(--arc) * 0.65rad) * var(--rest));
+        --gleam: clamp(0, 0.5 + sin(var(--yaw)) * 3, 1);
+        --lit: color-mix(in srgb, var(--face), #381906 calc(21% * var(--arc)));
+        font-size: calc(var(--start) * var(--rest) + 0.93 * clamp(22px, 2.15vw, 32px) * var(--p));
+        position: absolute;
+        inset: 0;
+        /* Project each layer separately so WebKit can’t flatten the depth. */
+        --pose: rotateZ(calc(var(--turn) * var(--rest))) rotateX(var(--tilt)) rotateY(var(--yaw));
+      }
+      .cap::before,
+      .cap::after,
+      .cap span {
+        content: '';
+        position: absolute;
+        --i: 0;
+        --angle: calc(var(--i) * 15deg);
+        --inset: calc(0.08em * (1 - cos(var(--angle))));
+        --depth: calc(0.06em + 0.08em * sin(var(--angle)));
+        --blend: calc(var(--i) * 19%);
+        --coat: color-mix(in srgb, var(--lit) var(--blend), transparent);
+        inset: var(--inset);
+        border-radius: calc(0.22em - var(--inset));
+        transform: var(--pose) translateZ(var(--depth));
+        background:
+          var(--specular, none), var(--light, none), linear-gradient(var(--coat), var(--coat)),
+          conic-gradient(
+            from 0deg,
+            var(--base),
+            color-mix(in srgb, var(--base), var(--edge) var(--shade, 16%)) 120deg,
+            var(--edge) 142deg 218deg,
+            var(--base) 245deg 360deg
+          );
+      }
+      .cap span {
+        z-index: 1;
+      }
+      /* The bright streak moves onto the exposed side as the cap tips forward. */
+      .cap span:nth-child(2) {
+        --specular: radial-gradient(
+          ellipse 3% 7% at 97% 10%,
+          rgb(255 255 255 / calc(1 - var(--gleam))),
+          transparent
+        );
+      }
+      .cap span:nth-child(5) {
+        --left: calc(var(--gleam) * (1 - var(--arc)));
+        --right: calc((1 - var(--gleam)) * (1 - 0.7 * var(--arc)));
+        --specular:
+          radial-gradient(
+            ellipse 10% 11% at 94% 5%,
+            rgb(255 255 255 / calc(0.67 * var(--right))),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 3% 53% at 0% 42%,
+            rgb(255 255 255 / calc(0.72 * var(--left))),
+            transparent
+          );
+        box-shadow:
+          inset 0 0.015em 0.015em rgb(255 255 255 / calc(0.3 * var(--left))),
+          inset -0.012em 0 0.012em rgb(255 255 255 / calc(0.12 * var(--right)));
+      }
+      .cap::before {
+        --depth: -0.085em;
+        --inset: 0.005em;
+      }
+      .cap::after {
+        --depth: -0.015em;
+        --specular: radial-gradient(
+          ellipse 8% 11% at 94% 5%,
+          rgb(255 255 255 / calc(0.48 * var(--arc))),
+          transparent
+        );
+      }
+      .cap img {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        transform: var(--pose) translateZ(0.14em);
+        clip-path: inset(8% round 14%);
+        box-shadow: none;
+        filter: contrast(calc(var(--contrast, 0.85) + 0.06 * var(--arc)))
+          sepia(calc(0.14 + 0.08 * var(--arc))) saturate(1.2)
+          brightness(
+            calc(
+              0.9 + 0.3 * sin(var(--tilt)) - 0.2 * sin(var(--yaw)) * (1 - 0.5 * var(--arc)) - 0.03 *
+                var(--arc)
+            )
+          );
+      }
+    }
+  }
+}

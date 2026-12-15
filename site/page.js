@@ -96,8 +96,8 @@ modal.addEventListener('click', (event) => {
 modal.addEventListener('close', () => video.pause())
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const canvas = document.createElement('canvas')
-if (!motion.matches && canvas.getContext('webgl2', {alpha: true, antialias: true})) {
+const canvas = document.querySelector('.css-flight') ? null : document.createElement('canvas')
+if (!motion.matches && canvas?.getContext('webgl2', {alpha: true, antialias: true})) {
   import('./scene.js')
     .then(({start}) => start(motion, canvas))
     .catch((error) => {
