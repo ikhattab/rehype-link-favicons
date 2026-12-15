@@ -1,4 +1,5 @@
 import {copyFile, mkdir, readFile, writeFile} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
 import {build} from 'esbuild'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
@@ -117,13 +118,48 @@ for (const [name, icon, filename] of [
     <template>${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</template>
   </label>`)
 }
-const template = await readFile('site/index.html', 'utf8')
+const template = (await readFile('site/index.html', 'utf8'))
+  .replace('<!-- github -->', await logoPath('github'))
+  .replace('<!-- examples -->', examples.join(''))
 await writeFile(
   'dist/index.html',
-  template
-    .replace('<!-- github -->', await logoPath('github'))
-    .replace('<!-- tiles -->', tiles)
-    .replace('<!-- article -->', String(html))
-    .replace('<!-- examples -->', examples.join(''))
+  template.replace('<!-- tiles -->', tiles).replace('<!-- article -->', String(html))
 )
 console.log('Built dist/index.html')
+
+// Build the standalone comparison separately from the GitHub Pages site.
+if (process.argv.includes('--css')) {
+  let article = String(html)
+  let caps = ''
+  // Cross sections of the rounded bevel, from the side wall to the printed face.
+  const bevel = Array.from({length: 6}, (_, i) => `<span style="--i:${i}"></span>`).join('')
+  for (const [name, svg] of icons) {
+    const src = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')
+    article = article.replace(`src="${src}"`, `src="${src}" style="anchor-name:--${name}"`)
+    caps += `<div class="tile ${name}" style="position-anchor:--${name};--base:${artwork[name][0]}">
+      <div class="cap">${bevel}<img alt="" src="${src}" /></div>
+    </div>`
+  }
+  await copyFile('site/flight.css', 'dist/flight.css')
+  await copyFile('site/social.jpg', 'dist/social.jpg')
+  const embed = (page) => page.replaceAll('href="https://', 'target="_top" href="https://')
+  const original = embed(await readFile('dist/index.html', 'utf8'))
+  const experiment = embed(
+    template
+      .replace('<title>', '<title>CSS · ')
+      .replace('</head>', '<link rel="stylesheet" href="./flight.css" /></head>')
+      .replace('class="flight"', 'class="flight css-flight"')
+      .replace('<!-- tiles -->', caps)
+      .replace('<!-- article -->', article)
+  )
+  const gzip = (data) => gzipSync(data, {level: 9}).length
+  const css = gzip(await readFile('dist/flight.css')) + gzip(experiment) - gzip(original)
+  const three = gzip(await readFile('dist/scene.js'))
+  const comparison = (await readFile('site/compare.html', 'utf8'))
+    .replace('{{css}}', (css / 1000).toFixed(1))
+    .replace('{{three}}', (three / 1000).toFixed(1))
+  await writeFile('dist/three.html', original)
+  await writeFile('dist/css.html', experiment)
+  await writeFile('dist/compare.html', comparison)
+  console.log('Built dist/compare.html, dist/css.html and dist/three.html')
+}
