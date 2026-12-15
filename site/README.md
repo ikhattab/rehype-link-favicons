@@ -26,9 +26,18 @@ Switch between CSS and Three.js at the same scroll position. The comparison load
 Open `css.html` on its own to measure the CSS version without loading the WebGL bundle.
 
 The CSS version uses a scroll timeline and anchors each tile to its matching inline image.
-Each cap projects its tilt and yaw onto the screen with one 2D matrix. The six bevel
+On desktop, each cap projects its tilt and yaw onto the screen with one 2D matrix. The six bevel
 layers and logo shift by their depth before that transform. The blurred shadow stays
-separate from the cap. [Walk through the CSS with one icon](https://ihabkhattab.com/blog/scroll-driven-favicons-css/).
+separate from the cap.
+
+On small screens and devices with a coarse pointer, supporting browsers paint the bevel
+and lighting once. An anchored box extends from the page origin to each link. Its width
+and height give the cap its destination in container units. Scroll-driven transforms
+move, turn and shrink the cap without resizing the layers. The two sampled easing curves
+approximate the desktop path. WebKit keeps the original path because it resolved those
+container units to zero in the animation during testing.
+
+[Walk through the CSS with one icon](https://ihabkhattab.com/blog/scroll-driven-favicons-css/).
 Reduced motion and browsers missing the required CSS features get the static layout.
 The homepage loads only the original Three.js version.
 

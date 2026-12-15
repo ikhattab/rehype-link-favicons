@@ -250,15 +250,16 @@
         <button aria-label="Close">×</button>
       </form>
       <p>
-        Scroll until the icons start moving, then switch renderers. Both versions follow the same
-        path into the article.
+        Scroll until the icons start moving, then switch renderers. Both versions fly into the same
+        links.
       </p>
       <p>
         I built the original with
         <a href="https://ihabkhattab.com/blog/scroll-driven-favicons-threejs/">Three.js</a>. The
         <a href="https://ihabkhattab.com/blog/scroll-driven-favicons-css/">CSS version</a> uses
         scroll timelines and anchors to move the icons. Each tile tilts as a unit, with six layers
-        of gradients forming the rounded edge.
+        of gradients forming the rounded edge. In Chrome on phones, CSS moves the painted layers
+        together and keeps the lighting fixed.
       </p>
       <p>
         The sizes above measure the extra animation code after gzip compression. CSS includes the
@@ -287,7 +288,7 @@
         if (!flight) return
         const animated = active
           ? flight.querySelector('canvas')
-          : getComputedStyle(flight).animationName === 'fly'
+          : getComputedStyle(flight).display === 'contents'
         const off = !page.querySelector('#demo input').checked
         notice.hidden = off || Boolean(animated && !motion.matches)
         notice.textContent = motion.matches

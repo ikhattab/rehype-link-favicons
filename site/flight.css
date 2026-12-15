@@ -130,11 +130,12 @@
 
       /* One em is the cap width. */
       .cap {
+        --finish: calc(0.93 * clamp(22px, 2.15vw, 32px));
         --tilt: calc((0.27 - var(--arc) * 0.8) * var(--rest) * 1rad);
         --yaw: calc((var(--turn) * 1.3 + var(--side) * var(--arc) * 0.65rad) * var(--rest));
         --gleam: clamp(0, 0.5 + sin(var(--yaw)) * 3, 1);
         --lit: color-mix(in srgb, var(--face), #381906 calc(21% * var(--arc)));
-        font-size: calc(var(--start) * var(--rest) + 0.93 * clamp(22px, 2.15vw, 32px) * var(--p));
+        font-size: calc(var(--start) * var(--rest) + var(--finish) * var(--p));
         position: absolute;
         inset: 0;
         /* Project rotateX(tilt) rotateY(yaw) onto the screen once per cap. */
@@ -236,6 +237,88 @@
             )
           );
       }
+
+      /* On phones, move a painted stack. The box from the origin to the link
+         gives us its center as (100cqw, 100cqh), even after text reflows. */
+      @media (max-width: 740px), (pointer: coarse) {
+        /* WebKit resolves the anchored container units to zero in keyframes.
+           Keep its working anchor-based flight until that is fixed. */
+        @supports (width: calc(50% / 100% * 1cqw)) and (animation-composition: add) and
+          (not (-webkit-nbsp-mode: space)) {
+          .css-flight {
+            animation: none;
+          }
+          .tile {
+            inset: 0 anchor(center) anchor(center) 0;
+            width: auto;
+            aspect-ratio: auto;
+            translate: none;
+            container-type: size;
+          }
+          .tile::before {
+            content: none;
+          }
+          .cap {
+            inset: calc(-0.5 * var(--start)) auto auto calc(-0.5 * var(--start));
+            width: var(--start);
+            height: var(--start);
+            border-radius: 22%;
+            box-shadow: 0 0.15em 0.17em #26180840;
+            /* Sample p² and sin(πp) every 5%, with p = smoothstep(t).
+               Extra samples at 1% and 99% keep both endpoints almost still. */
+            /* prettier-ignore */
+            --across-ease: linear(
+              0, 0 1%, 0.0001 5%, 0.0008, 0.0037, 0.0108, 0.0244, 0.0467, 0.0794,
+              0.1239, 0.1808, 0.25, 0.3303, 0.4199, 0.5159, 0.6147, 0.7119, 0.8028,
+              0.8822, 0.9448, 0.9856 95%, 0.9994 99%, 1
+            );
+            /* prettier-ignore */
+            --arc-ease: linear(
+              0, 0.0009 1%, 0.0228 5%, 0.0879, 0.1897, 0.3209, 0.4714, 0.6277, 0.774,
+              0.8938, 0.9726, 1, 0.9726, 0.8938, 0.774, 0.6277, 0.4714, 0.3209,
+              0.1897, 0.0879, 0.0228 95%, 0.0009 99%, 0
+            );
+            animation:
+              descend auto cubic-bezier(0.3333, 0, 0.6667, 1) both,
+              across auto var(--across-ease) both,
+              bend auto var(--arc-ease) both;
+            animation-composition: replace, replace, add;
+            animation-timeline: scroll(root);
+            animation-range: 0px calc(var(--hero) * 0.78);
+          }
+        }
+      }
     }
+  }
+}
+
+@keyframes descend {
+  from {
+    transform: translateY(calc(var(--y) / 100% * var(--hero))) rotate(var(--turn)) rotateX(0.27rad)
+      rotateY(calc(var(--turn) * 1.3)) scale(1) translate(0, 0);
+    visibility: visible;
+  }
+  to {
+    /* Cancel the face's depth offset as it meets the inline image. */
+    transform: translateY(100cqh) rotate(0deg) rotateX(0rad) rotateY(0rad)
+      scale(calc(var(--finish) / var(--start)))
+      translate(calc(-14% * var(--dx)), calc(-14% * var(--dy)));
+    visibility: hidden;
+  }
+}
+@keyframes across {
+  from {
+    translate: calc(var(--x) / 100% * 100vw) 0;
+  }
+  to {
+    translate: 100cqw 0;
+  }
+}
+@keyframes bend {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(var(--side) * 36%) calc(var(--turn) / 1rad * 300%);
   }
 }
