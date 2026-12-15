@@ -8,16 +8,16 @@
       name="description"
       content="Can CSS match the Three.js animation? Scroll, switch renderers and compare the same eight icons at the same point in their flight."
     />
-    <link rel="icon" href="./mark.svg" />
-    <link rel="canonical" href="https://css-vs-threejs.pages.dev/" />
+    <link rel="icon" href="{{assets}}mark.svg" />
+    <link rel="canonical" href="{{url}}" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="CSS vs. Three.js — Can you tell the difference?" />
     <meta
       property="og:description"
       content="Eight icons, two renderers. Scroll and switch between CSS and Three.js to compare the animation."
     />
-    <meta property="og:url" content="https://css-vs-threejs.pages.dev/" />
-    <meta property="og:image" content="https://css-vs-threejs.pages.dev/social.jpg" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:image" content="{{image}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -28,7 +28,7 @@
     <style>
       @font-face {
         font-family: DM;
-        src: url('./sans.woff2');
+        src: url('{{assets}}sans.woff2');
         font-display: swap;
       }
       * {
@@ -241,8 +241,8 @@
     </header>
     <aside role="status" hidden></aside>
     <main>
-      <iframe aria-label="CSS experiment" src="./css.html"></iframe>
-      <iframe aria-label="Three.js original" src="./three.html" inert></iframe>
+      <iframe aria-label="CSS experiment" src="{{assets}}css.html"></iframe>
+      <iframe aria-label="Three.js original" src="{{assets}}three.html" inert></iframe>
     </main>
     <dialog aria-labelledby="about">
       <form method="dialog">
@@ -264,9 +264,9 @@
       </p>
       <p>
         This comparison loads both versions. Open
-        <a href="./css.html" target="_blank" rel="noopener">CSS</a> or
-        <a href="./three.html" target="_blank" rel="noopener">Three.js</a> separately to inspect
-        network requests.
+        <a href="{{assets}}css.html" target="_blank" rel="noopener">CSS</a> or
+        <a href="{{assets}}three.html" target="_blank" rel="noopener">Three.js</a> separately to
+        inspect network requests.
       </p>
       <p>By <a href="https://ihabkhattab.com/">Ihab Khattab</a></p>
     </dialog>

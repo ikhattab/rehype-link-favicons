@@ -121,14 +121,12 @@ for (const [name, icon, filename] of [
 const template = (await readFile('site/index.html', 'utf8'))
   .replace('<!-- github -->', await logoPath('github'))
   .replace('<!-- examples -->', examples.join(''))
-await writeFile(
-  'dist/index.html',
-  template.replace('<!-- tiles -->', tiles).replace('<!-- article -->', String(html))
-)
+const homepage = template.replace('<!-- tiles -->', tiles).replace('<!-- article -->', String(html))
+await writeFile('dist/index.html', homepage)
 console.log('Built dist/index.html')
+await buildComparison()
 
-// Build the standalone comparison separately from the GitHub Pages site.
-if (process.argv.includes('--css')) {
+async function buildComparison() {
   let article = String(html)
   let caps = ''
   // Cross sections of the rounded bevel, from the side wall to the printed face.
@@ -143,7 +141,7 @@ if (process.argv.includes('--css')) {
   await copyFile('site/flight.css', 'dist/flight.css')
   await copyFile('site/social.jpg', 'dist/social.jpg')
   const embed = (page) => page.replaceAll('href="https://', 'target="_top" href="https://')
-  const original = embed(await readFile('dist/index.html', 'utf8'))
+  const original = embed(homepage)
   const experiment = embed(
     template
       .replace('<title>', '<title>CSS · ')
@@ -160,6 +158,23 @@ if (process.argv.includes('--css')) {
     .replace('{{three}}', (three / 1000).toFixed(1))
   await writeFile('dist/three.html', original)
   await writeFile('dist/css.html', experiment)
-  await writeFile('dist/compare.html', comparison)
-  console.log('Built dist/compare.html, dist/css.html and dist/three.html')
+
+  // The two frames share the homepage assets at the project root.
+  function render(root, path) {
+    return comparison
+      .replaceAll('{{assets}}', path ? '../' : './')
+      .replaceAll('{{url}}', root + path)
+      .replace('{{image}}', root + 'social.jpg')
+  }
+  await mkdir('dist/compare', {recursive: true})
+  await writeFile(
+    'dist/compare/index.html',
+    render('https://ikhattab.github.io/rehype-link-favicons/', 'compare/')
+  )
+  console.log('Built dist/compare/index.html, dist/css.html and dist/three.html')
+
+  if (process.argv.includes('--css')) {
+    await writeFile('dist/compare.html', render('https://css-vs-threejs.pages.dev/', ''))
+    console.log('Built dist/compare.html for Cloudflare Pages')
+  }
 }
